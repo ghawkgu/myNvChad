@@ -3,16 +3,23 @@ local M = {}
 M.treesitter = {
   ensure_installed = {
     "vim",
+    "vimdoc",
     "lua",
+    "luadoc",
+    "printf",
+
     "html",
     "css",
     "javascript",
     "typescript",
     "tsx",
-    "c",
+    "vue",
+    "json",
+    "yaml",
     "markdown",
     "markdown_inline",
 
+    "c",
     "cpp",
     "make",
     "cmake",
@@ -21,18 +28,12 @@ M.treesitter = {
     "go",
     "ruby",
     "python",
-  },
-  indent = {
-    enable = true,
-    -- disable = {
-    --   "python"
-    -- },
-  },
-  matchup = {
-    enable = true, -- mandatory
-  },
 
-  auto_install = true,
+    "commonlisp",
+    "clojure",
+    "scheme",
+    "fennel",
+  },
 }
 
 M.telescope = {
