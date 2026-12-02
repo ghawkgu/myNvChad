@@ -22,6 +22,13 @@ end
 
 -- Prevent basedpyright from scanning $HOME or / when opening standalone scripts
 vim.lsp.config("basedpyright", {
+  settings = {
+    basedpyright = {
+      analysis = {
+        typeCheckingMode = "basic",
+      },
+    },
+  },
   root_dir = function(bufnr, on_dir)
     local markers = {
       "pyrightconfig.json",
