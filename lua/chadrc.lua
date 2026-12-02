@@ -65,6 +65,11 @@ M.mason = {
     "ruby-lsp",
     "rubyfmt",
   },
+
+  -- Packages installed outside Mason (e.g. via Homebrew)
+  skip = {
+    "gersemi",
+  },
 }
 
 return M
