@@ -37,8 +37,9 @@ vim.api.nvim_set_hl(0, "RedundantSpaces", { ctermbg = "Grey", bg = "#666666", st
 -- vim.fn.matchadd("RedundantSpaces", [[\(\s\+$\| \+\ze\t\|\t\zs \+\)\(\%#\)\@!]])
 
 -- Highlight CursorLine conditionally
+local excluded_filetypes = { "NvimTree", "fzf" }
+
 local function enter_insert_mode()
-    local excluded_filetypes = { "NvimTree", "neo-tree", "Telescope", "TelescopePrompt" }
     if vim.tbl_contains(excluded_filetypes, vim.bo.filetype) then
         return
     end
@@ -56,7 +57,6 @@ local function enter_insert_mode()
 end
 
 local function exit_insert_mode()
-    local excluded_filetypes = { "NvimTree", "Telescope", "TelescopePrompt" }
     if vim.tbl_contains(excluded_filetypes, vim.bo.filetype) then
         return
     end
