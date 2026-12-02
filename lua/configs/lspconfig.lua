@@ -20,6 +20,28 @@ if vim.uv.fs_stat(vue_language_server_path) then
   })
 end
 
+-- Prevent basedpyright from scanning $HOME or / when opening standalone scripts
+vim.lsp.config("basedpyright", {
+  root_dir = function(bufnr, on_dir)
+    local markers = {
+      "pyrightconfig.json",
+      "pyproject.toml",
+      "setup.py",
+      "setup.cfg",
+      "requirements.txt",
+      "Pipfile",
+      ".git",
+    }
+    local root = vim.fs.root(bufnr, markers)
+    local home = vim.env.HOME and vim.fs.normalize(vim.env.HOME) or nil
+    if root and root ~= home and root ~= "/" then
+      on_dir(root)
+    else
+      on_dir(nil)
+    end
+  end,
+})
+
 -- Let basedpyright handle hover while ruff focuses on linting/code actions
 vim.lsp.config("ruff", {
   on_attach = function(client)
