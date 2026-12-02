@@ -16,17 +16,6 @@ M.override = {
   NvimTreeCursorLine = {
     bg = "one_bg2",
   },
-
-  TelescopeSelection = {
-    bg = "one_bg2",
-  },
-
-  TelescopePreviewLine = {
-    bg = "one_bg2",
-  },
-
-  TelescopeBorder = { fg = "orange" },
-  TelescopePromptBorder = { fg = "orange"}
 }
 
 ---@type HLTable

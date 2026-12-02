@@ -33,14 +33,11 @@ local plugins = {
   {
     "nvim-telescope/telescope.nvim",
     enabled = false,
-    opts = function(_, opts)
-      opts.defaults = vim.tbl_deep_extend("force", opts.defaults or {}, overrides.telescope)
-    end,
   },
 
   {
     "ibhagwan/fzf-lua",
-    event = "BufEnter",
+    cmd = "FzfLua",
     -- optional for icon support
     dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = {
@@ -132,17 +129,6 @@ local plugins = {
     opts = overrides.nvimtree,
   },
 
-  -- Install a plugin
-  {
-    "max397574/better-escape.nvim",
-    event = "InsertEnter",
-    config = function()
-      require("better_escape").setup({
-        default_mappings = false,
-      })
-    end,
-  },
-
   {
     "lewis6991/gitsigns.nvim",
     opts = overrides.gitsigns,
@@ -150,7 +136,6 @@ local plugins = {
 
   {
     "tpope/vim-fugitive",
-    lazy = false,
     cmd = {
       "G",
       "Git",
@@ -167,17 +152,13 @@ local plugins = {
       "Glgrep",
       "Gedit"
     },
-    ft = {"fugitive"},
+    ft = { "fugitive" },
   },
 
   {
     "tpope/vim-rails",
-    lazy = false,
+    ft = { "ruby", "eruby", "yaml", "haml", "slim" },
   },
-
-  -- {
-  --   "tpope/vim-surround",
-  -- },
 
   {
     "kylechui/nvim-surround",
@@ -185,19 +166,16 @@ local plugins = {
     event = "VeryLazy",
     config = function()
       require("nvim-surround").setup({
-          -- Configuration here, or leave empty to use defaults
+        -- Configuration here, or leave empty to use defaults
       })
     end
   },
 
   {
     "junegunn/vim-easy-align",
-    -- event = "BufEnter",
-    lazy = false,
-    config = function()
-      -- vnoremap <silent> <Enter> :EasyAlign<cr>
-      vim.keymap.set('v', '<Enter>', ':EasyAlign<CR>')
-    end
+    keys = {
+      { "<Enter>", "<Plug>(EasyAlign)", mode = "v", desc = "EasyAlign" },
+    },
   },
 
   {

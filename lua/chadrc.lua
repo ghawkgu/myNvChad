@@ -24,7 +24,6 @@ M.base46 = {
 local statusline = require "statusline"
 
 M.ui = {
-  telescope = { style = "bordered" },
   statusline = statusline.override,
   tabufline = {
     modules = nil,

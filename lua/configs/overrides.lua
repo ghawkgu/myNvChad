@@ -36,24 +36,6 @@ M.treesitter = {
   },
 }
 
-M.telescope = {
-  selection_caret = "> ",
-  -- selection_caret = "|> ",
-  entry_prefix = "    ",
-  -- borderchars = {
-  --   prompt  = { "─", "│", " ", "│", "┌", "┐", "│", "│" },
-  --   results = { "─", "│", "─", "│", "├", "┤", "┘", "└" },
-  --   preview = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
-  -- },
-  winblend = 0,
-  border = true,
-  -- borderchars = {
-  --   prompt = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
-  --   results = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
-  --   preview = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
-  -- },
-}
-
 local function nvim_tree_on_attach(bufnr)
   local api = require('nvim-tree.api')
 
