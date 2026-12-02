@@ -66,11 +66,69 @@ local plugins = {
     opts = overrides.treesitter,
   },
 
+  -- -- 1. 把原生的 scope 彻底关掉，防止两个插件打架
+  -- {
+  --   "lukas-reineke/indent-blankline.nvim",
+  --   opts = function(_, opts)
+  --     opts.scope = { enabled = false } -- 彻底关闭原生时好时坏的 scope
+  --     return opts
+  --   end,
+  -- },
+  --
+  -- -- 2. 引入 mini.indentscope 来接管当前函数作用域的高亮
+  -- {
+  --   "echasnovski/mini.indentscope",
+  --   version = false, -- 使用最新版
+  --   event = { "BufReadPost", "BufNewFile" }, -- 打开文件时稳定加载
+  --   config = function()
+  --     require("mini.indentscope").setup({
+  --       -- 改变高亮线条的符号，"▎" 或者 "│" 看起来非常现代醒目
+  --       symbol = "│",
+  --       options = {
+  --         border = "both",
+  --         try_as_border = true, -- 把函数的 def 行和结尾行也包裹进去
+  --       },
+  --       draw = {
+  --         -- Delay (in ms) between event and start of drawing scope indicator
+  --         delay = 30,
+  --
+  --         -- Animation rule for scope's first drawing. A function which, given
+  --         -- next and total step numbers, returns wait time (in ms). See
+  --         -- |MiniIndentscope.gen_animation| for builtin options. To disable
+  --         -- animation, use `require('mini.indentscope').gen_animation.none()`.
+  --         animation = require('mini.indentscope').gen_animation.none(), --<function: implements constant 20ms between steps>,
+  --
+  --         -- Whether to auto draw scope: return `true` to draw, `false` otherwise.
+  --         -- Default draws only fully computed scope (see `options.n_lines`).
+  --         predicate = function(scope) return not scope.body.is_incomplete end,
+  --
+  --         -- Symbol priority. Increase to display on top of more symbols.
+  --         priority = 2,
+  --       },
+  --     })
+  --   end,
+  -- },
+
   {
     "andymass/vim-matchup",
-    lazy = false,
+    -- event = "BufReadPost",
+    -- lazy = false,
+    enabled = false,
     config = function()
-      vim.g.matchup_matchparen_offscreen = { method = "status_manual" }
+      vim.g.matchup_matchparen_enabled = false
+      vim.g.matchup_treesitter_enabled = true
+      -- vim.g.matchup_matchparen_offscreen = { method = "status" }
+      --
+      -- " for match highlighting only
+
+      vim.g.matchup_delim_stopline      = 10000 -- 1500 " generally
+      vim.g.matchup_matchparen_stopline = 10000 -- 400
+      -- defer matching for performance
+      vim.g.matchup_matchparen_deferred = true
+      -- vim.g.matchup_matchparen_nomode = 'i'
+
+      -- optional: turn off popup for large files
+      vim.g.matchup_matchparen_offscreen = {}
     end,
   },
 

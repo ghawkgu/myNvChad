@@ -75,3 +75,5 @@ map("n", "]f", "<cmd>cnewer<CR>", { desc = "Quickfix stack newer" })
 map("n", "<leader>cc", "<cmd>CopilotChatToggle<CR>", { desc = "Toggle Copilot Chat" })
 map("n", "<leader>ce", "<cmd>CopilotChatExplain<CR>", { desc = "Explain Code" })
 map("v", "<leader>cc", "<cmd>CopilotChat<CR>", { desc = "Chat about selection" })
+
+map("n", "<leader>ko", "<cmd> %bd | e# | bd# <CR>", { desc = "Close all other tabs" })

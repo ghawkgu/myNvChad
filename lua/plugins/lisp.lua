@@ -65,4 +65,13 @@ return {
       return cmp.setup(config)
     end,
   },
+  {
+    "HiPhish/rainbow-delimiters.nvim",
+    -- 只有当打开 Lisp 相关的源文件，或者常用的其他文件时才懒加载它
+    ft = { "lisp", "clojure", "scheme", },
+    config = function()
+      -- 这里保持默认配置，它会自动在上述文件类型中生效
+      require('rainbow-delimiters.setup').setup({})
+    end,
+  },
 }
