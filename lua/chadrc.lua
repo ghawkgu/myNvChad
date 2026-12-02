@@ -50,7 +50,8 @@ M.mason = {
     -- c/cpp
     "clangd",
     "clang-format",
-    "cmake-language-server",
+    "neocmakelsp",
+    "gersemi",
 
     -- python
     "basedpyright",

@@ -38,7 +38,7 @@ local servers = {
 
   -- c/cpp
   "clangd",
-  "cmake",
+  "neocmake",
 
   -- python
   "basedpyright",
