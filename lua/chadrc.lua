@@ -47,11 +47,10 @@ M.mason = {
     "emmet-language-server",
     "json-lsp",
 
-    -- c/cpp
+    -- c/cpp (gersemi installed via brew to avoid Python 3.15 source build)
     "clangd",
     "clang-format",
     "neocmakelsp",
-    "gersemi",
 
     -- python
     "basedpyright",
