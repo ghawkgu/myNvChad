@@ -57,11 +57,6 @@ local plugins = {
   },
 
   {
-    "williamboman/mason.nvim",
-    opts = overrides.mason
-  },
-
-  {
     "nvim-treesitter/nvim-treesitter",
     opts = overrides.treesitter,
   },

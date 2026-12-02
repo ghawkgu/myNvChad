@@ -1,92 +1,53 @@
--- load defaults i.e lua_lsp
+-- Load NvChad LSP defaults (sets global capabilities, on_init, LspAttach, and lua_ls)
 require("nvchad.configs.lspconfig").defaults()
 
-local lspconfig = require "lspconfig"
+-- Enable Vue TypeScript plugin for ts_ls when Mason's vue-language-server is installed
+local vue_language_server_path = vim.fn.stdpath "data"
+  .. "/mason/packages/vue-language-server/node_modules/@vue/language-server"
 
--- if you just want default config for the servers then put them in a table
-local servers = { "html", "cssls", "ts_ls", "clangd", "jsonls", "cmake", "pylsp", "emmet_language_server" }
-local nvlsp = require "nvchad.configs.lspconfig"
-
--- lsps with default config
-for _, lsp in ipairs(servers) do
-  if vim.lsp.config then
-    -- Upgrade for nvim 0.11+
-    vim.lsp.config(lsp, {
-      capabilities = nvlsp.capabilities,
-      on_init = nvlsp.on_init
-    })
-    vim.lsp.enable(lsp)
-  else
-    lspconfig[lsp].setup {
-      on_attach = nvlsp.on_attach,
-      on_init = nvlsp.on_init,
-      capabilities = nvlsp.capabilities,
-    }
-  end
-end
-
-if vim.lsp.config then
-  -- Upgrade for nvim 0.11+
-  vim.lsp.config("dartls", {
-    -- on_attach = nvlsp.on_attach,
-    on_init = nvlsp.on_init,
-    capabilities = nvlsp.capabilities,
-    cmd = { "dart", "language-server", "--protocol=lsp" },
-  })
-  vim.lsp.enable("dartls")
-else
-  lspconfig.dartls.setup {
-    on_attach = nvlsp.on_attach,
-    on_init = nvlsp.on_init,
-    capabilities = nvlsp.capabilities,
-    cmd = { "dart", "language-server", "--protocol=lsp" },
-  }
-end
-
-if vim.lsp.config then
-  -- Upgrade for nvim 0.11+
-  vim.lsp.config("ruby_lsp", {
-    -- on_attach = nvlsp.on_attach,
-    on_init = nvlsp.on_init,
-    capabilities = nvlsp.capabilities,
-
-    cmd = { "ruby-lsp" },
-    filetypes = { "ruby" },
-    root_dir = lspconfig.util.root_pattern("Gemfile", ".git"),
+if vim.uv.fs_stat(vue_language_server_path) then
+  vim.lsp.config("ts_ls", {
     init_options = {
-      formatting = "auto",
+      plugins = {
+        {
+          name = "@vue/typescript-plugin",
+          location = vue_language_server_path,
+          languages = { "vue" },
+        },
+      },
     },
-    single_file_support = true,
-  })
-  vim.lsp.enable("ruby_lsp")
-else
-  lspconfig.ruby_lsp.setup({
-    on_attach = nvlsp.on_attach,
-    on_init = nvlsp.on_init,
-    capabilities = nvlsp.capabilities,
-
-    cmd = { "ruby-lsp" },
-    filetypes = { "ruby" },
-    root_dir = lspconfig.util.root_pattern("Gemfile", ".git"),
-    init_options = {
-      formatting = "auto",
-    },
-    single_file_support = true,
+    filetypes = { "typescript", "javascript", "javascriptreact", "typescriptreact", "vue" },
   })
 end
 
-if vim.lsp.config then
-  -- Upgrade for nvim 0.11+
-  vim.lsp.config("gopls", {
-    -- on_attach = nvlsp.on_attach,
-    on_init = nvlsp.on_init,
-    capabilities = nvlsp.capabilities,
-  })
-  vim.lsp.enable("gopls")
-else
-  lspconfig.gopls.setup({
-    on_attach = nvlsp.on_attach,
-    on_init = nvlsp.on_init,
-    capabilities = nvlsp.capabilities,
-  })
-end
+-- Let basedpyright handle hover while ruff focuses on linting/code actions
+vim.lsp.config("ruff", {
+  on_attach = function(client)
+    client.server_capabilities.hoverProvider = false
+  end,
+})
+
+local servers = {
+  -- web
+  "html",
+  "cssls",
+  "ts_ls",
+  "vue_ls",
+  "jsonls",
+  "emmet_language_server",
+
+  -- c/cpp
+  "clangd",
+  "cmake",
+
+  -- python
+  "basedpyright",
+  "ruff",
+
+  -- go / ruby / dart (use nvim-lspconfig built-in defaults)
+  "gopls",
+  "ruby_lsp",
+  "dartls",
+}
+
+vim.lsp.enable(servers)

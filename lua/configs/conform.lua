@@ -1,31 +1,28 @@
 local options = {
   formatters_by_ft = {
-    -- lua = { "stylua" },
-    -- css = { "prettier" },
-    -- html = { "prettier" },
     lua = { "stylua" },
     css = { "prettier" },
     html = { "prettier" },
     vue = { "prettier" },
     typescript = { "prettier" },
     javascript = { "prettier" },
-
-    cpp = { "clang_format" },
-    python = { "autopep8", "isort", "black" },
+    typescriptreact = { "prettier" },
+    javascriptreact = { "prettier" },
     json = { "prettier" },
     yaml = { "prettier" },
     markdown = { "prettier" },
-    go = { "gofumpt" },
-    -- dart = { lsp_fallback = true },
-    -- ruby = not configured
-    ruby = { "rubyfmt" }
+
+    c = { "clang_format" },
+    cpp = { "clang_format" },
+    python = { "ruff_organize_imports", "ruff_format" },
+    go = { "goimports", "gofumpt" },
+    ruby = { "rubyfmt" },
+    -- dart uses dartls via lsp_format = "fallback"
   },
 
-  -- format_on_save = {
-  --   -- These options will be passed to conform.format()
-  --   timeout_ms = 500,
-  --   lsp_fallback = true,
-  -- },
+  default_format_opts = {
+    lsp_format = "fallback",
+  },
 }
 
 return options

@@ -33,4 +33,39 @@ M.ui = {
   },
 }
 
+M.mason = {
+  pkgs = {
+    -- lua
+    "lua-language-server",
+    "stylua",
+
+    -- web dev
+    "css-lsp",
+    "html-lsp",
+    "typescript-language-server",
+    "vue-language-server",
+    "prettier",
+    "emmet-language-server",
+    "json-lsp",
+
+    -- c/cpp
+    "clangd",
+    "clang-format",
+    "cmake-language-server",
+
+    -- python
+    "basedpyright",
+    "ruff",
+
+    -- golang
+    "gofumpt",
+    "goimports",
+    "gopls",
+
+    -- ruby
+    "ruby-lsp",
+    "rubyfmt",
+  },
+}
+
 return M

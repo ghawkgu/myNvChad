@@ -35,40 +35,6 @@ M.treesitter = {
   auto_install = true,
 }
 
-M.mason = {
-  ensure_installed = {
-    -- lua stuff
-    "lua-language-server",
-    "stylua",
-
-    -- web dev stuff
-    "css-lsp",
-    "html-lsp",
-    "typescript-language-server",
-    "deno",
-    "prettier",
-    "emmet-ls",
-    "json-lsp",
-
-    -- c/cpp stuff
-    "clangd",
-    "clang-format",
-    "cmake-language-server",
-
-    -- python
-    "autopep8",
-    "python-lsp-server",
-
-    -- golang
-    "gofumpt",
-    "gopls",
-
-    -- ruby
-    "ruby-lsp",
-    "rubyfmt",
-  },
-}
-
 M.telescope = {
   selection_caret = "> ",
   -- selection_caret = "|> ",
